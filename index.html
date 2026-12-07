@@ -1,10 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kevin's Portfolio</title>
+    <title>Kevin Patel · AI / ML Engineer</title>
+    <meta
+      name="description"
+      content="Kevin Patel is an AI/ML engineer in Chicago building agentic AI, RAG and validation layers, and applied ML across healthcare, compliance and retail."
+    />
+    <meta name="author" content="Kevin Patel" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kevin Patel · AI / ML Engineer" />
+    <meta
+      property="og:description"
+      content="Agentic AI, grounded RAG and applied ML: projects, research and experience."
+    />
+    <meta property="og:url" content="https://kevin200010.github.io/" />
+    <meta property="og:image" content="https://kevin200010.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#08090c" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // Apply the saved or system theme before first paint, so there is no flash.
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

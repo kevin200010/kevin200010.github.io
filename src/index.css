@@ -1,8 +1,149 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  font-family: "Inter", sans-serif;
+/* Dark "AI lab" is the default; light is the editorial paper theme. */
+:root,
+[data-theme="dark"] {
+  --bg: 8 9 12;
+  --surface: 16 18 23;
+  --line: 36 40 49;
+  --ink: 236 237 241;
+  --muted: 148 153 166;
+  --accent: 124 240 197;
+  --accent2: 167 139 250;
+  --info: 56 189 248;
+  --warn: 251 191 36;
+  --grid: 255 255 255;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: 246 243 236;
+  --surface: 253 251 246;
+  --line: 221 214 201;
+  --ink: 24 23 27;
+  --muted: 96 93 88;
+  --accent: 10 112 82;
+  --accent2: 108 43 217;
+  --info: 3 105 161;
+  --warn: 180 83 9;
+  --grid: 0 0 0;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface/70 backdrop-blur-sm;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Faint engineering grid behind the hero, fading out at the edges. */
+.grid-bg {
+  background-image: linear-gradient(rgb(var(--grid) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid) / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+}
+
+.glow {
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--accent) / 0.16),
+    rgb(var(--accent2) / 0.08) 55%,
+    transparent
+  );
+}
+
+[data-theme="light"] .glow {
+  opacity: 0.55;
+}
+
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: rgb(var(--accent));
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Soft light that follows the cursor across a card (see useSpotlight). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--accent) / 0.09),
+    transparent 60%
+  );
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

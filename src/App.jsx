@@ -1,21 +1,36 @@
-import Navbar from "./components/Navbar";
-import { Outlet } from "react-router-dom";
+import { useState } from "react";
+import Nav from "./components/Nav";
+import { CommandPalette, ScrollProgress, useCommandKey, useSpotlight } from "./components/Extras";
+import Hero from "./components/Hero";
+import { Now, Work } from "./components/Work";
+import Research from "./components/Research";
+import { About, Contact, Experience, Writing } from "./components/Story";
 
-const App = () => {
+export default function App() {
+  const [palette, setPalette] = useState(false);
+  useCommandKey(setPalette);
+  useSpotlight();
   return (
-    <div className="overflow-x-hidden text-neutral-300 antialiased selection:bg-cyan-300 selection:text-cyan-900">
-      <div className="fixed top-0 -z-10 h-full w-full">
-        <div
-          className="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,
-        rgba(120,119,198,0.3),rgba(255,255,255,0))]"
-        ></div>
-      </div>
-      <div className="container mx-auto px-8">
-        <Navbar />
-        <Outlet />
-      </div>
+    <div className="overflow-x-clip">
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
+      >
+        Skip to work
+      </a>
+      <ScrollProgress />
+      <Nav onPalette={() => setPalette(true)} />
+      <CommandPalette open={palette} setOpen={setPalette} />
+      <main>
+        <Hero />
+        <Now />
+        <Work />
+        <Research />
+        <Experience />
+        <Writing />
+        <About />
+        <Contact />
+      </main>
     </div>
   );
-};
-
-export default App;
+}
