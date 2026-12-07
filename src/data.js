@@ -14,7 +14,7 @@ export const PROFILE = {
   },
   headline: "I build AI systems that show their work.",
   lede:
-    "AI/ML engineer with 6+ years shipping agentic workflows, retrieval and validation layers, " +
+    "AI/ML engineer with 5+ years shipping agentic workflows, retrieval and validation layers, " +
     "document intelligence, forecasting and real-time vision across healthcare, compliance, retail " +
     "and enterprise. I care most about the unglamorous part: grounding, evaluation, and saying so " +
     "when the data says no.",
@@ -22,7 +22,7 @@ export const PROFILE = {
 };
 
 export const STATS = [
-  { value: "6+", label: "years shipping ML & GenAI", sub: "since 2020" },
+  { value: "5+", label: "years shipping ML & GenAI", sub: "since 2021" },
   { value: "7.3×", label: "faster time-to-first-token", sub: "Ring Attention, 8 devices @ 32k" },
   { value: "60%", label: "less manual compliance work", sub: "CompliTru AI multi-agent platform" },
   { value: "675+", label: "companies profiled with GenAI", sub: "Westlake Chemical segmentation" },
@@ -126,15 +126,6 @@ export const EXPERIENCE = [
       "Satellite/radar cloud segmentation (DBSCAN, K-Medoids) with 51% better accuracy; ARIMA/LSTM/GRU forecasts 20% better short-term.",
     ],
   },
-  {
-    org: "Pragnakalp Techlabs",
-    role: "ML Engineer",
-    place: "India",
-    period: "Jan 2020 — May 2021",
-    points: [
-      "NLP pipelines for biomedical entity and relation extraction, document parsing and multilingual Dialogflow assistants.",
-    ],
-  },
 ];
 
 // category ids: agents, research, systems, health, ml
@@ -146,7 +137,6 @@ export const COMPANIES = [
   "Siemens",
   "Westlake Chemical",
   "India Meteorological Department",
-  "Pragnakalp Techlabs",
 ];
 
 export const CATEGORIES = [
@@ -323,6 +313,79 @@ export const PROJECTS = [
     ],
   },
 ];
+
+// Projects from work experience, shown after the personal ones.
+PROJECTS.push(
+  {
+    id: "retail",
+    title: "Retail POS intelligence",
+    kicker: "Enterprise · RICEFW",
+    cats: ["ml", "systems"],
+    metric: { value: "3", label: "AI modules in one POS platform" },
+    summary:
+      "Supplier invoices to inventory records, real-time produce recognition, and per-SKU replenishment forecasting for a multi-tenant retail POS.",
+    points: [
+      "GenAI-assisted mapping and validation turns unstructured invoices into inventory records.",
+      "Low-latency produce classification mapped to each tenant's catalog.",
+      "Forecasting study under rolling validation showed demand was too sparse for a model to beat a zero baseline, so I reported that instead of artificial lift.",
+    ],
+    stack: ["LightGBM", "Computer vision", "GenAI extraction", "FastAPI", "Docker"],
+    links: [],
+    note: "Proprietary",
+  },
+  {
+    id: "curie",
+    title: "Clinician-in-the-loop evidence search",
+    kicker: "Healthcare · Curie",
+    cats: ["agents"],
+    metric: { value: "1", label: "approval gate before any patient sees guidance" },
+    summary:
+      "Evidence retrieval and patient-onboarding search for agentic healthcare assistance, designed so physicians stay in control.",
+    points: [
+      "Retrieve patient context, search curated recommendations, draft guidance that traces back to its source.",
+      "Assessed USPSTF, AHRQ CDS Connect and specialty-society guidance for provenance, licensing and applicability.",
+      "Streaming search-progress events so clinicians see what the agent is doing.",
+    ],
+    stack: ["Python", "Go", "Agentic search", "SSE", "Clinical guidelines"],
+    links: [],
+    note: "Proprietary",
+  },
+  {
+    id: "qlora",
+    title: "LLaMA-2 QLoRA fine-tuning",
+    kicker: "VERN.ai",
+    cats: ["ml", "research"],
+    metric: { value: "~4×", label: "less GPU memory" },
+    summary:
+      "An end-to-end QLoRA pipeline for LLaMA-2-7B: 4-bit frozen base weights plus small trainable low-rank adapters.",
+    points: [
+      "Instruction tuning with PEFT and SFT, evaluated on BLEU/ROUGE plus latency and cost.",
+      "Part of broader LoRA/RLHF domain-adaptation work for client profiling.",
+    ],
+    stack: ["LLaMA-2-7B", "QLoRA", "PEFT", "BitsAndBytes", "PyTorch"],
+    links: [
+      {
+        label: "Write-up",
+        href: "https://medium.com/@kevin18patel/unveiling-the-power-of-language-fine-tuning-a-large-language-model-on-an-instruction-dataset-e955aa55e0fd",
+      },
+    ],
+  },
+  {
+    id: "imd",
+    title: "Satellite cloud segmentation",
+    kicker: "India Meteorological Department",
+    cats: ["ml"],
+    metric: { value: "51%", label: "better segmentation accuracy" },
+    summary:
+      "Unsupervised segmentation of satellite and radar imagery into cloud classes, feeding short-term weather forecasts.",
+    points: [
+      "DBSCAN, K-Means and K-Medoids on satellite/radar data.",
+      "ARIMA, LSTM and GRU forecasts, 20% better at short range.",
+    ],
+    stack: ["Python", "DBSCAN", "K-Medoids", "LSTM / GRU", "ARIMA"],
+    links: [],
+  },
+);
 
 export const RING_RESULTS = {
   tokens: "32,598-token RAG prompt",

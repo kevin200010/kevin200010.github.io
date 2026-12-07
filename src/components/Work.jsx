@@ -4,6 +4,7 @@ import { FiArrowUpRight, FiLock } from "react-icons/fi";
 import { CATEGORIES, NOW, PROJECTS } from "../data";
 import { ExtLink, Reveal, Section } from "./ui";
 import { Pipeline } from "./Extras";
+import Demo from "./Demos";
 
 export function Now() {
   return (
@@ -54,6 +55,11 @@ function ProjectCard({ p }) {
       }`}
     >
       <div className="flex flex-col">
+        {!p.feature && (
+          <div className="mb-5">
+            <Demo id={p.id} />
+          </div>
+        )}
         <div className="flex items-center justify-between gap-3">
           <span className="eyebrow">{p.kicker}</span>
           {p.feature && <span className="chip border-accent/50 text-accent">featured</span>}
@@ -65,7 +71,11 @@ function ProjectCard({ p }) {
           <span className={`font-serif text-accent ${p.feature ? "text-6xl" : "text-5xl"}`}>{p.metric.value}</span>
           <span className="max-w-[12rem] text-sm leading-snug text-muted">{p.metric.label}</span>
         </div>
-        {p.pipeline && <Pipeline steps={p.pipeline} />}
+        {p.feature && (
+          <div className="mt-6">
+            <Demo id={p.id} />
+          </div>
+        )}
         {p.feature && <div className="mt-auto hidden lg:block"><Links p={p} /></div>}
       </div>
 
@@ -79,6 +89,7 @@ function ProjectCard({ p }) {
             </li>
           ))}
         </ul>
+        {p.pipeline && <Pipeline steps={p.pipeline} />}
         <div className="mt-5 flex flex-wrap gap-1.5">
           {p.stack.map((s) => (
             <span key={s} className="chip">

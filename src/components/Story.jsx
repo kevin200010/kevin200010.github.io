@@ -13,10 +13,10 @@ export function Experience() {
       index="04"
       title={
         <>
-          Six years, <em className="text-accent">eight teams.</em>
+          Five-plus years, <em className="text-accent">seven teams.</em>
         </>
       }
-      intro="From biomedical NLP and satellite imagery to agentic platforms in healthcare and retail."
+      intro="From satellite imagery and forecasting to agentic platforms in healthcare and retail."
     >
       <ol className="relative">
         {EXPERIENCE.map((e, i) => (
@@ -138,8 +138,8 @@ export function About() {
           <Reveal>
             <div className="space-y-5 text-[1.05rem] leading-relaxed text-ink/85">
               <p>
-                I started in classic NLP and data science: biomedical entity extraction, satellite cloud
-                segmentation, weather forecasting. Then LLMs arrived and I moved to where the hard problems
+                I started in classic data science: satellite cloud segmentation, weather forecasting,
+                clustering and NLP. Then LLMs arrived and I moved to where the hard problems
                 are now: getting language models to retrieve the right evidence, use tools safely, and stop
                 when they don&apos;t know.
               </p>
