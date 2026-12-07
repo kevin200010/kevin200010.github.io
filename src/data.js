@@ -6,6 +6,7 @@ export const PROFILE = {
   focus: ["Agentic AI", "RAG & retrieval", "Applied ML", "Inference systems"],
   location: "Chicago, IL",
   email: "kevin18patel@gmail.com",
+  resume: "./Kevin_Patel_Resume.pdf",
   links: {
     github: "https://github.com/kevin200010",
     linkedin: "https://www.linkedin.com/in/connect-kevin-patel/",
@@ -90,16 +91,6 @@ export const EXPERIENCE = [
     ],
   },
   {
-    org: "VERN.ai",
-    role: "AI Engineer",
-    place: "East Lansing, MI",
-    period: "Aug 2022 — Dec 2023",
-    points: [
-      "LLM + RAG + knowledge-graph client profiling; LoRA/RLHF domain adaptation evaluated on precision, recall, latency and cost.",
-      "Multimodal text/audio/vision workflows and streaming analytics, with 35% higher ingestion throughput.",
-    ],
-  },
-  {
     org: "Siemens",
     role: "ML Engineer · Capstone",
     place: "Michigan State University",
@@ -118,6 +109,16 @@ export const EXPERIENCE = [
     ],
   },
   {
+    org: "VERN.ai",
+    role: "AI Engineer",
+    place: "East Lansing, MI",
+    period: "Aug 2022 — Dec 2023",
+    points: [
+      "LLM + RAG + knowledge-graph client profiling; LoRA/RLHF domain adaptation evaluated on precision, recall, latency and cost.",
+      "Multimodal text/audio/vision workflows and streaming analytics, with 35% higher ingestion throughput.",
+    ],
+  },
+  {
     org: "India Meteorological Department",
     role: "Data Scientist",
     place: "India",
@@ -133,9 +134,9 @@ export const COMPANIES = [
   "Curie",
   "RICEFW Technologies",
   "Global Mobility Services",
-  "VERN.ai",
   "Siemens",
   "Westlake Chemical",
+  "VERN.ai",
   "India Meteorological Department",
 ];
 

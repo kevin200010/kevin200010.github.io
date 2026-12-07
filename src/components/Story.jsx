@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiArrowUpRight, FiAward, FiGithub, FiLinkedin, FiMail, FiTwitter } from "react-icons/fi";
+import { FiArrowUpRight, FiAward, FiDownload, FiGithub, FiLinkedin, FiMail, FiTwitter } from "react-icons/fi";
 import { SiMedium } from "react-icons/si";
 import { COMMUNITY, EDUCATION, EXPERIENCE, PROFILE, SKILLS, WRITING } from "../data";
 import { ExtLink, Reveal, Section } from "./ui";
@@ -200,6 +200,7 @@ export function Contact() {
   };
 
   const socials = [
+    [FiDownload, "Resume (PDF)", PROFILE.resume, "Kevin_Patel_Resume.pdf"],
     [FiMail, "Email", `mailto:${PROFILE.email}`, PROFILE.email],
     [FiLinkedin, "LinkedIn", PROFILE.links.linkedin, "connect-kevin-patel"],
     [FiGithub, "GitHub", PROFILE.links.github, "kevin200010"],
@@ -229,7 +230,8 @@ export function Contact() {
               <li key={label}>
                 <a
                   href={href}
-                  target={href.startsWith("mailto") ? undefined : "_blank"}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  download={href.endsWith(".pdf") ? "Kevin_Patel_Resume.pdf" : undefined}
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between py-4"
                 >

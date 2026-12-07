@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiArrowDownRight, FiGithub, FiLinkedin } from "react-icons/fi";
+import { FiArrowDownRight, FiDownload, FiGithub, FiLinkedin } from "react-icons/fi";
 import { PROFILE, STATS, TRACE } from "../data";
 import { ExtLink, Reveal } from "./ui";
 import { CountUp, Marquee } from "./Extras";
@@ -96,6 +96,13 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-bg transition hover:brightness-110"
             >
               See selected work <FiArrowDownRight />
+            </a>
+            <a
+              href={PROFILE.resume}
+              download="Kevin_Patel_Resume.pdf"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-3 text-sm transition hover:border-ink"
+            >
+              <FiDownload /> Resume
             </a>
             <ExtLink
               href={PROFILE.links.github}
